@@ -4,11 +4,11 @@
 
 Keep your main workspace on Windows. The CLI sends a project snapshot or exported Xcode project to a worker on your own Mac. The worker runs the build and can sign and upload to TestFlight when explicitly configured. The Mac still needs Xcode, signing material for signed builds, and room for snapshots, caches and archives.
 
-[Website](https://buildbridge.jumboxstudio.com/) · [Beta downloads](https://github.com/jumadi59/JumboxBuildBridgeReleases/releases) · [Quickstart](docs/BETA.md) · [Contribute](CONTRIBUTING.md)
+[Website](https://buildbridge.jumboxstudio.com/) · [Beta downloads](https://github.com/jumadi59/BuildBridge/releases) · [Quickstart](docs/BETA.md) · [Contribute](CONTRIBUTING.md)
 
 ## Try the beta
 
-Download the matching Windows x64 CLI and Apple Silicon macOS worker from the [release repository](https://github.com/jumadi59/JumboxBuildBridgeReleases/releases). Verify both ZIPs against the published SHA256SUMS. Read the [release notes](docs/BETA-NOTES.md) for signing and notarization limitations. The desktop app is available here as source.
+Download the matching Windows x64 CLI and Apple Silicon macOS worker from [BuildBridge Releases](https://github.com/jumadi59/BuildBridge/releases). Verify both ZIPs against the published SHA256SUMS. Read the [release notes](docs/BETA-NOTES.md) for signing and notarization limitations. The desktop app is available here as source.
 
 Follow the [pairing and build guide](docs/BETA.md) on a trusted network. A paired client can send code that runs on the worker. Keep the worker off the public internet and use only trusted projects.
 

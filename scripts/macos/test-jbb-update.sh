@@ -32,8 +32,8 @@ cat > "$sandbox/mock/curl" <<'SH'
 set -eu
 while [ "$1" != -o ]; do shift; done
 case $3 in
-  https://api.github.com/repos/jumadi59/JumboxBuildBridgeReleases/releases\?*) cp "$FIXTURE/releases" "$2" ;;
-  https://github.com/jumadi59/JumboxBuildBridgeReleases/releases/download/v0.1.0-beta.1/*) cp "$FIXTURE/${3##*/}" "$2" ;;
+  https://api.github.com/repos/jumadi59/BuildBridge/releases\?*) cp "$FIXTURE/releases" "$2" ;;
+  https://github.com/jumadi59/BuildBridge/releases/download/v0.1.0-beta.1/*) cp "$FIXTURE/${3##*/}" "$2" ;;
   *) exit 1 ;;
 esac
 SH

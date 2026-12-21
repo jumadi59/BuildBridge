@@ -10,7 +10,7 @@
 # No GitHub login is required for public releases.
 set -eu
 unset UNZIP UNZIPOPT
-PUBLIC=jumadi59/JumboxBuildBridgeReleases
+PUBLIC=jumadi59/BuildBridge
 
 REPO=${JBB_REPO:-}
 BIN=${JBB_BIN_DIR:-/usr/local/bin}
