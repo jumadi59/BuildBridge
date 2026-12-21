@@ -33,6 +33,22 @@ cargo run --locked -p jbb-cli -- validate configs/examples/native-ios.yaml
 | Mock tools and integration tests | [Tools](tools/) and [tests](tests/integration/) |
 | Local packaging on Apple Silicon | [Mac build guide](docs/LOCAL-BETA.md) |
 
+## AI agent skill
+
+The **jumbox-build-bridge** skill helps an agent validate manifests, diagnose jobs and run authorized builds. Open this checkout in your agent, or copy the matching skill folder into the same location in your app repository.
+
+| Agent | Skill folder |
+| --- | --- |
+| Codex | [`.agents/skills/jumbox-build-bridge/`](.agents/skills/jumbox-build-bridge/SKILL.md) |
+| Claude Code | [`.claude/skills/jumbox-build-bridge/`](.claude/skills/jumbox-build-bridge/SKILL.md) |
+| GitHub Copilot | [`.github/skills/jumbox-build-bridge/`](.github/skills/jumbox-build-bridge/SKILL.md) |
+
+Try this prompt in the BuildBridge checkout with Rust installed.
+
+> Use jumbox-build-bridge to validate configs/examples/native-ios.yaml locally. Do not contact a worker or upload anything.
+
+The skill provides instructions. It does not install the CLI, pair devices or grant permission to send your source to a worker.
+
 ## Contribute
 
 Start with a [bug report or feature proposal](https://github.com/jumadi59/BuildBridge/issues/new/choose), improve the docs, or submit a pull request from your fork. The [contribution guide](CONTRIBUTING.md) covers setup, testing and review. Report security issues [privately](SECURITY.md).
