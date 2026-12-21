@@ -47,7 +47,11 @@ Try this prompt in the BuildBridge checkout with Rust installed.
 
 > Use jumbox-build-bridge to validate configs/examples/native-ios.yaml locally. Do not contact a worker or upload anything.
 
-The skill provides instructions. It does not install the CLI, pair devices or grant permission to send your source to a worker.
+Give the agent terminal access in the project folder. The skill guides it to execute commands using the installed CLI and report actual results. To run a build, first pair your worker and replace `mac` with the trusted profile name.
+
+> Use jumbox-build-bridge to validate this app and check profile mac. If both pass, send this project to mac for a build with --deploy none --wait. Report the job ID and result. Do not upload to Apple.
+
+The build sends source or exported files to the selected worker. Only use the build prompt when you intend to make that transfer.
 
 ## Contribute
 
