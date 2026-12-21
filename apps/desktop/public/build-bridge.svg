@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Build Bridge</title>
+  <linearGradient id="blue" x1=".15" y1="0" x2=".8" y2="1">
+    <stop stop-color="#54caff"/><stop offset=".48" stop-color="#247dff"/><stop offset="1" stop-color="#1242d2"/>
+  </linearGradient>
+  <rect width="64" height="64" rx="15" fill="url(#blue)"/>
+  <g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 31 17 17Q32 33 47 17L55 31" stroke="#b8efff" stroke-width="3.5"/>
+    <path d="M17 36V14m30 22V14M8 33h48" stroke-width="5"/>
+    <path d="m22 41 5 4.5-5 4.5m11 0h9" stroke-width="4.5"/>
+  </g>
+</svg>

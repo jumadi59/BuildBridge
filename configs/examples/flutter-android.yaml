@@ -1,0 +1,30 @@
+# Flutter app built for Android (AAB). One project id per platform.
+schemaVersion: 1
+project:
+  id: my-flutter-app-android
+  name: My Flutter App (Android)
+  framework: flutter
+  bundleId: com.example.myapp # the Android applicationId
+source:
+  mode: snapshot
+  root: .
+  exclude: []
+toolchain:
+  flutter: project-pinned
+  jdk: "17"
+build:
+  platform: android
+  configuration: Release
+  version: "1.0.0"
+  buildNumber: auto
+  entry: android
+android:
+  module: app
+  outputs: aab
+  versionCodeFloor: 1
+signing:
+  profileRef: example-android # an Android keystore *name* resolved on the worker
+distribution:
+  target: build
+storage:
+  retentionPolicyRef: default

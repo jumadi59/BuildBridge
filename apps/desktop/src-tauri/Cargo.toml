@@ -1,0 +1,28 @@
+# Separate Cargo project on purpose: the Tauri/WebView dependency tree stays out of the agent workspace
+# (and out of its fast gates). It still reuses the typed client library by path.
+[package]
+name = "jbb-desktop"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[lib]
+name = "jbb_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+jbb-client = { path = "../../../crates/client" }
+jbb-core = { path = "../../../crates/core" }
+jbb-protocol = { path = "../../../crates/protocol" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "macros"] }
+
+[lints.rust]
+unsafe_code = "forbid"

@@ -1,0 +1,19 @@
+# Kotlin Multiplatform, direct integration (design document §6, KMP overrides).
+schemaVersion: 1
+project:
+  id: kmp-app
+  name: KMP App
+  framework: kmp
+  bundleId: com.example.kmpapp
+toolchain:
+  jdk: project-pinned
+build:
+  version: "1.0.0"
+  entry: iosApp/iosApp.xcodeproj
+  scheme: iosApp
+  dependencyMode: direct
+signing:
+  profileRef: example-apple
+  mode: automatic
+distribution:
+  target: build

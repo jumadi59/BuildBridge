@@ -1,0 +1,18 @@
+[package]
+name = "jbb-fake-xcodebuild"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+description = "Test double for xcodebuild: validates arguments strictly and produces a structurally faithful .xcarchive and signed-looking .ipa. NOT a real build."
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "jbb-fake-xcodebuild"
+path = "src/main.rs"
+
+[dependencies]
+plist.workspace = true
+zip.workspace = true

@@ -1,0 +1,42 @@
+[package]
+name = "jbb-cli"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "jbb"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+jbb-core.workspace = true
+jbb-config.workspace = true
+jbb-protocol.workspace = true
+jbb-client.workspace = true
+jbb-transfer.workspace = true
+tempfile.workspace = true
+uuid.workspace = true
+serde.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+sha2.workspace = true
+hex.workspace = true
+
+[dev-dependencies]
+jbb-integration-tests = { path = "../../tests/integration" }
+jbb-orchestrator.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+tokio.workspace = true
+jbb-adapter-mock.workspace = true
+async-trait.workspace = true
+jbb-adapter-unity-export.workspace = true
+jbb-adapter-unity.workspace = true
+jbb-adapter-native-ios.workspace = true
+jbb-xcode.workspace = true
+jbb-unity-editor.workspace = true

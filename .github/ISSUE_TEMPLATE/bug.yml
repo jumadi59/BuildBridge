@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible problem using a minimal example.
+body:
+  - type: markdown
+    attributes:
+      value: "For security issues, use [private reporting](https://github.com/jumadi59/BuildBridge/security/advisories/new). Remove credentials, project identifiers, personal paths and hostnames."
+  - type: input
+    id: environment
+    attributes:
+      label: Component, version, OS and CPU architecture
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce with a sample project
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

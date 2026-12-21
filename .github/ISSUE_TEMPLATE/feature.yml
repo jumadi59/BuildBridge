@@ -1,0 +1,17 @@
+name: Feature proposal
+description: Suggest an improvement to Build Bridge.
+body:
+  - type: textarea
+    id: usecase
+    attributes:
+      label: What are you trying to do?
+      description: Describe the workflow without including personal data or project secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would help?
+      description: Include an example and any compatibility or security considerations.
+    validations:
+      required: true

@@ -1,0 +1,18 @@
+[package]
+name = "jbb-config"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+jbb-core.workspace = true
+serde.workspace = true
+serde_norway.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200">
+<defs>
+  <linearGradient id="side"><stop stop-color="#338cff"/><stop offset=".08" stop-color="#135be9"/><stop offset=".48" stop-color="#237afa"/><stop offset=".53" stop-color="#0844bb"/><stop offset="1" stop-color="#06247c"/></linearGradient>
+  <linearGradient id="lid" x2="1" y2="1"><stop stop-color="#7ee6ff"/><stop offset=".45" stop-color="#398dff"/><stop offset="1" stop-color="#133ad2"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#076eff" stop-opacity=".85"/><stop offset="1" stop-color="#125cff" stop-opacity="0"/></radialGradient>
+  <pattern id="mesh" width="64" height="32" patternUnits="userSpaceOnUse"><path d="M0 0 64 32M0 32 64 0" stroke="#4f92ff" opacity=".22" stroke-width=".7"/></pattern>
+  <linearGradient id="alpha"><stop stop-color="white" stop-opacity="0"/><stop offset=".45" stop-color="white"/></linearGradient>
+  <mask id="fade"><rect width="420" height="200" fill="url(#alpha)"/></mask>
+  <g id="slab">
+    <path d="M-72 0V13Q-72 18-65 21L-8 49Q0 53 8 49L65 21Q72 18 72 13V0" fill="url(#side)" stroke="#62acff"/>
+    <path d="M-66 -6 -10 -34Q0 -39 10 -34L66 -6Q78 0 66 6L10 34Q0 39-10 34L-66 6Q-78 0-66-6Z" fill="url(#lid)" stroke="#94e4ff" stroke-width="1.5"/>
+    <path d="M-61 10 -49 16" stroke="#9dfffe" stroke-width="3" stroke-linecap="round"/>
+    <path d="m43 21 15-7" stroke="#001e78" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</defs>
+<g mask="url(#fade)">
+<rect width="420" height="200" fill="url(#mesh)"/>
+<ellipse cx="252" cy="110" rx="166" ry="106" fill="url(#glow)"/>
+<g fill="none" stroke="#3e96ff" stroke-width="1.4">
+<path d="M-20 48 96 106 150 79 240 124M155 204 244 160 329 202M312 112 403 67 433 82M304 81 405 31M131 3 251 63"/>
+<path d="M60 166 150 121 182 137 210 124M312 136 344 120 422 159" stroke-dasharray="5 4"/>
+</g>
+<g fill="#a6eeff" stroke="#318bff" stroke-width="2"><circle cx="96" cy="106" r="4"/><circle cx="150" cy="79" r="4"/><circle cx="352" cy="92" r="4"/><circle cx="344" cy="120" r="4"/><circle cx="150" cy="121" r="4"/></g>
+</g>
+<g transform="translate(246 65)">
+<use href="#slab" y="54"/><use href="#slab" y="27"/><use href="#slab"/>
+<g transform="matrix(1 .5 -1 .5 0 -18)" fill="none" stroke="white" stroke-linejoin="round" stroke-width="4.5" stroke-linecap="round"><path d="m5 9 10 9-10 9m16 0h11"/></g>
+</g></svg>

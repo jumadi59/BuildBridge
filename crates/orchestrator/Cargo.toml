@@ -1,0 +1,32 @@
+[package]
+name = "jbb-orchestrator"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+jbb-core.workspace = true
+jbb-config.workspace = true
+jbb-database.workspace = true
+jbb-security.workspace = true
+jbb-signing.workspace = true
+jbb-transfer.workspace = true
+async-trait.workspace = true
+process-wrap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+sysinfo.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

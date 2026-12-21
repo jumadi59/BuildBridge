@@ -1,0 +1,18 @@
+[package]
+name = "jbb-fake-gradle"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+description = "Stand-in for the Android toolchain (java running the Gradle wrapper, bundletool, apksigner, aapt2 and keytool), for tests (NOT Gradle)"
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "jbb-fake-gradle"
+path = "src/main.rs"
+
+[dependencies]
+zip.workspace = true
+serde_json.workspace = true

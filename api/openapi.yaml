@@ -1,0 +1,95 @@
+openapi: 3.0.3
+info:
+  title: Jumbox Build Bridge agent API
+  version: "1"
+  description: |
+    M0+M1 subset of the design document §7. All `/api/v1` routes require `Authorization: Bearer <token>` except `/pair/ca` and `/pair`.
+    Errors use the envelope `{code,message,stage,retryable,details}`.
+    Access is per project. Registering a project nobody holds claims it; after that only members may use it
+    (granted on the worker with `jbb-agent access grant`). Registering or creating a job without access answers
+    403 `forbidden` with that command in the message. Every `/jobs/{id}...` route answers 404 for a job of a
+    project the client cannot access, and the project and job lists only contain accessible ones.
+servers: [{url: "https://127.0.0.1:7878"}]
+paths:
+  /health: {get: {summary: Liveness (anonymous), responses: {"200": {description: ok}}}}
+  /api/v1/worker: {get: {summary: Capabilities, versions, disk, queue, responses: {"200": {description: WorkerInfo}}}}
+  /api/v1/projects:
+    post: {summary: Register or update a project from a manifest, responses: {"201": {description: ProjectView}, "403": {description: "forbidden: not a member, or the bundle id or signing profileRef belongs to other clients' projects"}, "422": {description: "invalid_manifest, or unsupported_platform: this worker builds only the platforms listed in WorkerInfo.platforms (the message names them)"}}}
+    get: {summary: List projects, responses: {"200": {description: "ProjectView[]"}}}
+  /api/v1/jobs:
+    post:
+      summary: Create a job and reserve its build number
+      parameters: [{name: Idempotency-Key, in: header, required: true, schema: {type: string, maxLength: 128}}]
+      responses: {"201": {description: created}, "200": {description: idempotent replay}, "403": {description: "forbidden: no access to the project"}, "409": {description: key reuse or build number taken}, "422": {description: "unsupported target or adapter; unsupported_platform when the project's platform is not in WorkerInfo.platforms; unsupported_target for target testflight on an android project, or for target export-ios on a worker whose WorkerInfo.targets does not list it (an older worker answers an unknown target with this too; clients check WorkerInfo.targets first and refuse before uploading)"}}
+    get:
+      summary: List jobs (newest first)
+      parameters: [{name: state, in: query, schema: {type: string}}, {name: project_id, in: query, schema: {type: string}}, {name: limit, in: query, schema: {type: integer, maximum: 100}}, {name: cursor, in: query, schema: {type: string}}]
+      responses: {"200": {description: JobList}}
+  /api/v1/jobs/{id}: {get: {summary: Job status, responses: {"200": {description: JobView}, "404": {description: not found}}}}
+  /api/v1/doctor: {post: {summary: Read-only environment checks, responses: {"200": {description: DoctorReport (ok=false when a check failed)}}}}
+  /api/v1/pair/ca: {get: {summary: "CA certificate (anonymous, TLS only). Clients verify its fingerprint out of band.", responses: {"200": {description: CaResponse}, "404": {description: not serving TLS}}}}
+  /api/v1/pair: {post: {summary: "Redeem a one-time pairing code for a client token (anonymous, TLS only, rate limited)", responses: {"200": {description: PairResponse}, "401": {description: invalid/expired/used code}, "429": {description: too many failed attempts}}}}
+  /api/v1/jobs/{id}/snapshot:
+    put:
+      summary: "Stream the source snapshot (tar.zst). Requires Content-Length and X-Content-SHA256; job must be CREATED."
+      responses: {"200": {description: SnapshotView}, "400": {description: bad length/headers}, "409": {description: not CREATED or hash differs from job}, "413": {description: too large}, "422": {description: checksum mismatch}, "429": {description: another upload in progress}, "507": {description: not enough disk}}
+  /api/v1/jobs/{id}/stream:
+    get:
+      summary: "WebSocket: replays events after ?after=N, pushes live events as JSON {type:event|end}; closes on shutdown"
+      responses: {"101": {description: switching protocols}, "404": {description: not found}, "429": {description: too many streams}}
+  /api/v1/jobs/{id}/commit: {post: {summary: Queue the job (idempotent). Adapters that need source (native-ios) require an uploaded snapshot first (409 otherwise), responses: {"200": {description: JobView}}}}
+  /api/v1/jobs/{id}/events:
+    get:
+      summary: Replay events with seq > after (reconnect without gaps)
+      parameters: [{name: after, in: query, schema: {type: integer}}, {name: limit, in: query, schema: {type: integer, maximum: 500}}]
+      responses: {"200": {description: EventPage}}
+  /api/v1/jobs/{id}/cancel: {post: {summary: Cancel (idle jobs immediately, running jobs by stopping the process tree), responses: {"200": {description: JobView}, "409": {description: not cancellable}}}}
+  /api/v1/jobs/{id}/retry:
+    post:
+      summary: "Retry an INTERRUPTED, FAILED or CANCELLED job. Without stage: interrupted jobs are re-queued; a testflight job with a stored IPA uploads again; others are rebuilt. upload = same job and build number (Apple is checked first). build = a NEW job from the stored config and source snapshot."
+      parameters: [{name: Idempotency-Key, in: header, required: false, schema: {type: string}, description: "Scoped to the source job; without it every repeat returns the same rebuild"}]
+      requestBody: {required: false, content: {application/json: {schema: {type: object, properties: {stage: {type: string, enum: [upload, build]}}}}}}
+      responses: {"200": {description: "JobView (the same job, or a rebuild created earlier)"}, "201": {description: JobView of the new job}, "403": {description: stored signing profile belongs to other clients}, "404": {description: unknown job or no access}, "409": {description: "job state or stage not retryable, no stored IPA, snapshot no longer stored (run jbb build again), or a deployment task is already running"}, "503": {description: App Store Connect unavailable (no job created)}}
+  /api/v1/jobs/{id}/resume: {post: {summary: "Continue a waiting TestFlight job (NEEDS_ACTION, UPLOAD_UNCERTAIN, or pending APPLE_PROCESSING/DISTRIBUTING). Body {reupload: bool} allows sending the IPA again when Apple has no record of the build.", responses: {"200": {description: JobView}, "409": {description: job is not waiting / a deployment task is already running}}}}
+  /api/v1/jobs/{id}/release: {post: {summary: "Send the build of a TESTFLIGHT_READY job to App Store review. Body {confirm: bool, whats_new: string}. Without confirm=true nothing changes at Apple; the answer (ReleaseView) lists what would happen. The release type is forced to MANUAL. Audited as job.release.", responses: {"200": {description: ReleaseView}, "409": {description: job is not a finished TestFlight job}, "422": {description: Apple refused or a precondition failed (apple_rejected / preflight_failed)}, "503": {description: App Store Connect unavailable}}}}
+  /api/v1/jobs/{id}/deployment: {get: {summary: "Apple-side progress (app/build ids, state, last check; never credentials)", responses: {"200": {description: DeploymentView}, "404": {description: not a TestFlight job}}}}
+  /api/v1/jobs/{id}/artifacts: {get: {summary: "List artifacts with checksums and kind (kind xcode-project is the export-ios result, never backed up and a pruned one must be exported again)", responses: {"200": {description: ArtifactList}}}}
+  /api/v1/jobs/{id}/artifacts/{artifactId}: {get: {summary: Stream an artifact (x-content-sha256 header), responses: {"200": {description: octet-stream}, "410": {description: "Pruned locally. For kinds other than xcode-project, restore from backup. An xcode-project artifact (the export-ios result) is never backed up: its pruned entry is listed with kind xcode-project and pruned true, and the 410 message says to run the export again"}}}}
+  /api/v1/storage: {get: {summary: Disk use, backup availability and per-state artifact counts (503 if storage management is disabled), responses: {"200": {description: StorageStatus}}}}
+  /api/v1/storage/backup: {post: {summary: Copy artifacts to the backup destination (SHA-256 verified) and snapshot the database, responses: {"200": {description: BackupReport}}}}
+  /api/v1/storage/prune: {post: {summary: "Plan or apply cleanup; body {dry_run} defaults to true", responses: {"200": {description: PruneReport}}}}
+components:
+  schemas:
+    WorkerInfo:
+      type: object
+      properties:
+        name: {type: string}
+        version: {type: string}
+        protocol_version: {type: integer}
+        adapters: {type: array, items: {type: string}}
+        frameworks: {type: array, items: {type: string}}
+        platforms:
+          type: array
+          description: "Platforms this worker builds for. Absent or empty from an older worker means [ios]."
+          items: {type: string, enum: [ios, android]}
+        os: {type: string, description: "Operating system of the worker (macos, windows, linux); empty when unknown"}
+        snapshot_frameworks: {type: array, items: {type: string}}
+        distribution: {type: boolean}
+        targets:
+          type: array
+          description: "Job targets this worker accepts. Absent or empty from an older worker means [build], plus testflight when distribution is true; such a worker never exports. build is listed only when the worker has at least one build adapter (platforms non-empty): an export-only worker lists just export-ios, and then an empty platforms list means no build platform, not the legacy [ios]. export-ios (Unity project in, Xcode project archive out; no build number, no Apple stages) does not make the worker list platform ios or enable distribution."
+          items: {type: string, enum: [build, testflight, export-ios]}
+        queue: {type: object, properties: {queued: {type: integer}, active: {type: integer}}}
+        disk_free_bytes: {type: integer, nullable: true}
+        uptime_secs: {type: integer}
+        network_mode: {type: string, nullable: true}
+    ProjectView:
+      type: object
+      properties:
+        id: {type: string}
+        name: {type: string}
+        framework: {type: string}
+        bundle_id: {type: string, description: "iOS bundle id or Android applicationId"}
+        platform: {type: string, enum: [ios, android], default: ios}
+        created_at: {type: string}
+        updated_at: {type: string}

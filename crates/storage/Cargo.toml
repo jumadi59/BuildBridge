@@ -1,0 +1,22 @@
+[package]
+name = "jbb-storage"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+jbb-core.workspace = true
+jbb-database.workspace = true
+jbb-protocol.workspace = true
+sha2.workspace = true
+hex.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+time.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

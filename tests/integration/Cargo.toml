@@ -1,0 +1,50 @@
+[package]
+name = "jbb-integration-tests"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+jbb-core.workspace = true
+jbb-protocol.workspace = true
+jbb-config.workspace = true
+jbb-database.workspace = true
+jbb-orchestrator.workspace = true
+jbb-adapter-mock.workspace = true
+jbb-server.workspace = true
+jbb-client.workspace = true
+jbb-security.workspace = true
+jbb-transfer.workspace = true
+jbb-adapter-native-ios.workspace = true
+jbb-adapter-unity.workspace = true
+jbb-adapter-flutter.workspace = true
+jbb-adapter-kmp.workspace = true
+jbb-storage.workspace = true
+jbb-xcode.workspace = true
+async-trait.workspace = true
+tar.workspace = true
+zstd.workspace = true
+reqwest = { workspace = true }
+serde_json.workspace = true
+sysinfo = { workspace = true, features = ["system"] }
+sha2.workspace = true
+hex.workspace = true
+tempfile.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+
+[dev-dependencies]
+jbb-testflight.workspace = true
+jbb-signing.workspace = true
+jbb-fake-asc.workspace = true
+jbb-adapter-android.workspace = true
+jbb-unity-editor.workspace = true
+jbb-adapter-unity-export.workspace = true
+rcgen.workspace = true
+plist.workspace = true
+serde_norway.workspace = true
+time.workspace = true

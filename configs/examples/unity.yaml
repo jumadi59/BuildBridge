@@ -1,0 +1,20 @@
+# Unity project exported to Xcode on the client (design document §6, Unity overrides).
+schemaVersion: 1
+project:
+  id: example-game
+  name: Example Game
+  framework: unity
+  bundleId: com.example.game
+source:
+  mode: unity-export
+unity:
+  projectVersion: 6000.0.23f1
+build:
+  version: "1.0.0"
+  entry: Unity-iPhone.xcodeproj
+  scheme: Unity-iPhone
+signing:
+  profileRef: example-apple
+  mode: automatic
+distribution:
+  target: build

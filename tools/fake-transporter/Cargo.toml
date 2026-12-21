@@ -1,0 +1,18 @@
+[package]
+name = "jbb-fake-transporter"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+description = "Stand-in for Apple's Transporter CLI, for tests (never talks to Apple)"
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "jbb-fake-transporter"
+path = "src/main.rs"
+
+[dependencies]
+plist.workspace = true
+zip.workspace = true

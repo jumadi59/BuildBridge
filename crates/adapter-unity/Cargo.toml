@@ -1,0 +1,23 @@
+[package]
+name = "jbb-adapter-unity"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+jbb-core.workspace = true
+jbb-config.workspace = true
+jbb-orchestrator.workspace = true
+jbb-adapter-native-ios.workspace = true
+jbb-transfer.workspace = true
+serde_json.workspace = true
+async-trait.workspace = true
+plist.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

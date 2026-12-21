@@ -1,0 +1,31 @@
+# Flutter app (design document §6 example).
+schemaVersion: 1
+project:
+  id: my-flutter-app
+  name: My Flutter App
+  framework: flutter
+  bundleId: com.example.myapp
+source:
+  mode: snapshot
+  root: .
+  exclude: []
+toolchain:
+  xcode: "26.3" # example only; update policy before April 2027
+  flutter: project-pinned
+  jdk: null
+build:
+  platform: ios
+  configuration: Release
+  version: "1.0.0"
+  buildNumber: auto
+  entry: ios/Runner.xcworkspace
+  scheme: Runner
+  flavor: null
+  dependencyMode: project-defined
+signing:
+  profileRef: example-apple # a *name* resolved on the worker, never a path or secret
+  mode: automatic
+distribution:
+  target: build
+storage:
+  retentionPolicyRef: default

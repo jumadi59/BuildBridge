@@ -1,0 +1,17 @@
+# Native iOS app, build only. Used by the M0 mock adapter smoke tests.
+schemaVersion: 1
+project:
+  id: native-fixture
+  name: Native Fixture
+  framework: native-ios
+  bundleId: com.example.fixture
+build:
+  version: "1.0.0"
+  buildNumber: auto
+  entry: Fixture.xcodeproj
+  scheme: Fixture
+signing:
+  profileRef: local
+  mode: automatic
+distribution:
+  target: build

@@ -1,0 +1,21 @@
+# Kotlin Multiplatform Android app (Gradle).
+schemaVersion: 1
+project:
+  id: kmp-app-android
+  name: KMP App (Android)
+  framework: kmp
+  bundleId: com.example.kmpapp
+toolchain:
+  jdk: "17"
+build:
+  platform: android
+  version: "1.0.0"
+  entry: .
+android:
+  module: androidApp
+  outputs: apk
+  buildType: release
+signing:
+  profileRef: example-android
+distribution:
+  target: build

@@ -1,0 +1,18 @@
+[package]
+name = "jbb-unity-worker"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+description = "The worker side of running the Unity Editor in batch mode: exporter install, Library cache, purge and the run with its log, result and cancel handling (shared by the Android build and the iOS export)"
+
+[lints]
+workspace = true
+
+[dependencies]
+jbb-orchestrator.workspace = true
+jbb-unity-editor.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

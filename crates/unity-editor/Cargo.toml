@@ -1,0 +1,18 @@
+[package]
+name = "jbb-unity-editor"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+description = "Unity Editor lookup, batch-mode arguments and result parsing shared by the client (iOS export) and the worker (Android build)"
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

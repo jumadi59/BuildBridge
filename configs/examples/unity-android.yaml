@@ -1,0 +1,19 @@
+# Unity project built for Android from a plain source snapshot.
+schemaVersion: 1
+project:
+  id: example-game-android
+  name: Example Game (Android)
+  framework: unity
+  bundleId: com.example.game
+source:
+  mode: snapshot
+unity:
+  projectVersion: 6000.0.23f1
+build:
+  platform: android
+  version: "1.0.0"
+  entry: .
+signing:
+  profileRef: example-android
+distribution:
+  target: build
